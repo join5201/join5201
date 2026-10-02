@@ -52,3 +52,7 @@
 
 > SQL을 작성할 때 실행 계획을 확인합니다.
 > Docker와 AWS는 개발 환경과 배포 흐름을 직접 경험하며 익힙니다.
+
+---
+
+<img src="https://render.gitanimals.org/lines/join5201" width="1000" height="120"/>
