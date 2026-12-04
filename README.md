@@ -1,7 +1,7 @@
-# 단순화에 집착하는 개발자
+# 원인에 집착하는 개발자
 
+"이게 왜 문제지? 근원은 어디지?"라는 질문으로 끝까지 파고드는 걸 좋아합니다.
 복잡한 걸 단순하게 만드는 과정이 재밌어서 개발을 합니다.
-"왜 이렇게 동작하지?"라는 질문을 끝까지 파고드는 걸 좋아합니다.
 
 ---
 
@@ -12,47 +12,41 @@
 거대한 문제 앞에서도 당황하지 않고, 논리적인 단위로 분해해서
 근본적인 해결책을 찾으려 합니다.
 
-좋은 코드는 읽기 쉬운 코드라고 생각합니다.
-기능이 동작하는 것만큼, 다음에 이 코드를 읽을 사람을 생각하며 작성합니다.
-
 동작 원리를 이해하지 못한 채로 넘어가지 않으려고 합니다.
 공식 문서와 소스코드를 직접 확인하는 것이 그 방법입니다.
 
-한 달 뒤, 지금보다 조금 더 발전한 제 모습을 기대하며 코드를 작성합니다.
-
 ---
 
-## Projects
+## Project
 
-> 준비 중입니다.
+### O2O 숙박 예약 서비스
 
----
+1인 기획, 설계, 구현, 검증, 배포 | 2026.09 ~ 2026.11 | [저장소](https://github.com/join5201/stay-booking)
+
+마지막 객실에 동시 예약이 와도, 같은 요청이 다시 와도 한 번만 처리되는 숙박 예약 서비스
+
+Java 21, Spring Boot 4.1, Spring Data JPA, MySQL 8.4, Docker Compose, Nginx, AWS EC2, GitHub Actions, Grafana, Next.js 16
+
+- 마지막 객실 동시 예약에 비관적 락 적용. 잠금 없이 동시 요청을 60회 시험하면 60회 전부 초과 판매, 적용 뒤 60회 모두 1건만 성공
+- 검색에 캐시를 넣기 전에 부하 테스트로 병목 확인. 숙소 1,000개 데이터에서 검색 한 건의 쿼리를 5,201개에서 5개로, 동시 사용자 50명의 검색 p95를 9.97초에서 0.97초로 단축
+- 구현과 검증을 분리한 AI 개발 워크플로우 운영. 구현 맥락을 모르는 평가 에이전트가 지적한 멱등키 판정 순서 결함을 코드에서 확인해 수정하고 회귀 테스트로 고정
+
+이슈 110여 개와 PR 140여 개로 작업을 나눠 진행
 
 ## Tech Stack
 
-### Frontend
-
-<img src="https://img.shields.io/badge/React-61DAFB?style=for-the-badge&logo=react&logoColor=black"> <img src="https://img.shields.io/badge/JavaScript-F7DF1E?style=for-the-badge&logo=javascript&logoColor=black"> <img src="https://img.shields.io/badge/HTML5-E34F26?style=for-the-badge&logo=html5&logoColor=white"> <img src="https://img.shields.io/badge/CSS3-1572B6?style=for-the-badge&logo=css3&logoColor=white">
-
-> 라이브러리를 선택할 때 유사한 후보들의 장단점을 비교하고,
-> 최근 업데이트 여부와 사용 중인 프레임워크와의 호환성을 확인합니다.
-> 컴포넌트는 재사용성보다 역할의 명확함을 우선 기준으로 나눕니다.
-> 역할이 다른 컴포넌트를 공유할 때 생기는 문제를 줄이기 위해서입니다.
-
 ### Backend
 
-<img src="https://img.shields.io/badge/Java-007396?style=for-the-badge&logo=openjdk&logoColor=white"> <img src="https://img.shields.io/badge/Spring-6DB33F?style=for-the-badge&logo=spring&logoColor=white"> <img src="https://img.shields.io/badge/Spring_Boot-6DB33F?style=for-the-badge&logo=spring-boot&logoColor=white"> <img src="https://img.shields.io/badge/Python-3776AB?style=for-the-badge&logo=python&logoColor=white">
+<img src="https://img.shields.io/badge/Java-007396?style=for-the-badge&logo=openjdk&logoColor=white"> <img src="https://img.shields.io/badge/Spring_Boot-6DB33F?style=for-the-badge&logo=spring-boot&logoColor=white"> <img src="https://img.shields.io/badge/Spring_Data_JPA-6DB33F?style=for-the-badge&logo=spring&logoColor=white"> <img src="https://img.shields.io/badge/JUnit5-25A162?style=for-the-badge&logo=junit5&logoColor=white">
 
-> Spring Boot의 자동 구성이 편리하지만, 그 안에서 무슨 일이 일어나는지
-> 모르고 넘어가지 않으려고 공식 문서와 소스를 직접 확인합니다.
+### Database & Infra
 
-### Database & DevOps
+<img src="https://img.shields.io/badge/MySQL-4479A1?style=for-the-badge&logo=mysql&logoColor=white"> <img src="https://img.shields.io/badge/AWS_EC2-FF9900?style=for-the-badge&logo=amazon-ec2&logoColor=white"> <img src="https://img.shields.io/badge/Docker-2496ED?style=for-the-badge&logo=docker&logoColor=white"> <img src="https://img.shields.io/badge/Nginx-009639?style=for-the-badge&logo=nginx&logoColor=white"> <img src="https://img.shields.io/badge/GitHub_Actions-2088FF?style=for-the-badge&logo=github-actions&logoColor=white"> <img src="https://img.shields.io/badge/Grafana-F46800?style=for-the-badge&logo=grafana&logoColor=white">
 
-<img src="https://img.shields.io/badge/MySQL-4479A1?style=for-the-badge&logo=mysql&logoColor=white"> <img src="https://img.shields.io/badge/Oracle-F80000?style=for-the-badge&logo=oracle&logoColor=white"> <img src="https://img.shields.io/badge/Git-F05032?style=for-the-badge&logo=git&logoColor=white"> <img src="https://img.shields.io/badge/Docker-2496ED?style=for-the-badge&logo=docker&logoColor=white"> <img src="https://img.shields.io/badge/AWS-232F3E?style=for-the-badge&logo=amazon-aws&logoColor=white">
+### Frontend
 
-> SQL을 작성할 때 실행 계획을 확인합니다.
-> Docker와 AWS는 개발 환경과 배포 흐름을 직접 경험하며 익힙니다.
+<img src="https://img.shields.io/badge/React-61DAFB?style=for-the-badge&logo=react&logoColor=black"> <img src="https://img.shields.io/badge/Next.js-000000?style=for-the-badge&logo=next.js&logoColor=white"> <img src="https://img.shields.io/badge/TypeScript-3178C6?style=for-the-badge&logo=typescript&logoColor=white">
 
----
+## Contact
 
-<img src="https://render.gitanimals.org/lines/join5201" width="1000" height="120"/>
+[qseft5231@gmail.com](mailto:qseft5231@gmail.com) | [블로그](https://join5.tistory.com)
