@@ -9,9 +9,6 @@
 
 **"복합적인 문제를 하나씩 쪼개어, 가장 단순한 해결책을 찾는 것"**
 
-거대한 문제 앞에서도 당황하지 않고, 논리적인 단위로 분해해서
-근본적인 해결책을 찾으려 합니다.
-
 동작 원리를 이해하지 못한 채로 넘어가지 않으려고 합니다.
 공식 문서와 소스코드를 직접 확인하는 것이 그 방법입니다.
 
@@ -19,19 +16,13 @@
 
 ## Project
 
-### O2O 숙박 예약 서비스
+### [O2O 숙박 예약 서비스](https://github.com/join5201/stay-booking)
 
-1인 기획, 설계, 구현, 검증, 배포 | 2026.09 ~ 2026.11 | [저장소](https://github.com/join5201/stay-booking)
+마지막 객실에 동시 예약이 와도, 같은 요청이 다시 와도 한 번만 처리되는 숙박 예약 서비스. 기획부터 배포까지 혼자 진행했습니다. (2026.09 ~ 2026.11)
 
-마지막 객실에 동시 예약이 와도, 같은 요청이 다시 와도 한 번만 처리되는 숙박 예약 서비스
-
-Java 21, Spring Boot 4.1, Spring Data JPA, MySQL 8.4, Docker Compose, Nginx, AWS EC2, GitHub Actions, Grafana, Next.js 16
-
-- 마지막 객실 동시 예약에 비관적 락 적용. 잠금 없이 동시 요청을 60회 시험하면 60회 전부 초과 판매, 적용 뒤 60회 모두 1건만 성공
-- 검색에 캐시를 넣기 전에 부하 테스트로 병목 확인. 숙소 1,000개 데이터에서 검색 한 건의 쿼리를 5,201개에서 5개로, 동시 사용자 50명의 검색 p95를 9.97초에서 0.97초로 단축
-- 구현과 검증을 분리한 AI 개발 워크플로우 운영. 구현 맥락을 모르는 평가 에이전트가 지적한 멱등키 판정 순서 결함을 코드에서 확인해 수정하고 회귀 테스트로 고정
-
-이슈 110여 개와 PR 140여 개로 작업을 나눠 진행
+- 마지막 객실 동시 예약을 비관적 락으로 처리하고 동시 요청 시험으로 한 건만 성공함을 확인
+- 검색에 캐시를 넣기 전에 원인부터 찾아 숙소 수만큼 늘던 쿼리를 고정 개수로 묶음
+- 구현 맥락을 모르는 AI 평가 에이전트로 검증해 멱등 처리 순서 결함을 찾아 수정
 
 ## Tech Stack
 
@@ -49,4 +40,4 @@ Java 21, Spring Boot 4.1, Spring Data JPA, MySQL 8.4, Docker Compose, Nginx, AWS
 
 ## Contact
 
-[qseft5231@gmail.com](mailto:qseft5231@gmail.com) | [블로그](https://join5.tistory.com)
+<a href="mailto:qseft5231@gmail.com"><img src="https://img.shields.io/badge/Email-D14836?style=for-the-badge&logo=gmail&logoColor=white"></a> <a href="https://join5.tistory.com"><img src="https://img.shields.io/badge/Tistory-000000?style=for-the-badge&logo=tistory&logoColor=white"></a>
